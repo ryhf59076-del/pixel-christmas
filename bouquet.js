@@ -47,7 +47,7 @@ function layout(){
   world.scale.set(scale);
   world.position.set((w-DESIGN_W*scale)/2,(h-DESIGN_H*scale)/2);
 }
-app.renderer.on("resize",layout); layout();
+window.addEventListener("resize",layout); layout();
 
 // Night sky: soft moonlight, distant stars and atmospheric halos.
 const skyBase=new PIXI.Graphics().rect(0,0,DESIGN_W,DESIGN_H).fill({color:0x09162f});sky.addChild(skyBase);
@@ -190,7 +190,6 @@ app.ticker.add(ticker=>{
   star.scale.set(1+.035*Math.sin(elapsed*2.6));starAura.rotation=elapsed*.12;starGlow.alpha=.75+.25*Math.sin(elapsed*2.3);
   for(const b of baubles){b.ball.alpha=lightsOn?1:.52;b.halo.alpha=lightsOn?(.55+.45*Math.sin(elapsed*2+b.phase))*.85:.08;}
   for(const l of lightDots){l.dot.alpha=lightsOn?.55+.45*(.5+.5*Math.sin(elapsed*3+l.phase)):.12;l.halo.alpha=lightsOn?.45+.55*(.5+.5*Math.sin(elapsed*2.7+l.phase)):.05;}
-  for(let i=0;i<presents.length;i++)presents[i].y+=(Math.sin(elapsed*1.6+i*1.2)*.35-presents[i].yOffset||0)*0; // position remains art-directed
   for(const f of snowflakes){
     if(snowOn){f.y+=f.speed*dt;f.x+=Math.sin(elapsed*.65+f.phase)*f.drift*dt;if(f.y>DESIGN_H+8){f.y=-8;f.x=rand(0,DESIGN_W);}}
     f.g.position.set(f.x,f.y);f.g.alpha=snowOn?f.depth:0;
