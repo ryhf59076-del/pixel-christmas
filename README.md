@@ -29,3 +29,7 @@ Open the repository and publish it with GitHub Pages, or download the repository
 - bouquet.js — procedural pixel-art scene, animation, and interactions
 
 The scene is drawn in a low-resolution 480 × 360 canvas and scaled with pixelated rendering for a crisp retro look.
+
+## Python version
+
+The animated Pygame version is in [`python/`](python/). See [Python setup instructions](python/README.md).
