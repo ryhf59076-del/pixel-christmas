@@ -87,7 +87,7 @@ def make_scene(width, height, tick, snow, lights):
     center = width // 2
     half_max = min(21, (width - 10) // 2)
     top = max(3, horizon - tree_h - 3)
-    put(center, top - 1, "*" if tick % 4 else "✦", "gold")
+    put(center, top - 1, "*" if tick % 4 else "*", "gold")
     for row in range(tree_h):
         y = top + row
         half = max(1, int((row + 1) / tree_h * half_max))
