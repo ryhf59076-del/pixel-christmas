@@ -1,27 +1,37 @@
-# Pixel Christmas
+# PIXEL CHRISTMAS — Python Edition
 
-An interactive Christmas-night experience rendered with **PixiJS 8**. The scene is drawn procedurally in the browser: layered evergreen tree, frosted branches, glowing ornaments, moonlit mountains, snowfall, presents and magical click particles.
+**The project is now Python-only.** The browser / JavaScript / PixiJS version has been removed.
 
-## Run locally
+A procedural animated Christmas winter scene built with **Python + Pygame**. It draws the entire scene in code: a layered evergreen tree, ornaments, red garland, glowing star, presents, moonlit mountains, pine silhouettes, snowfall and click-triggered sparkles. No image assets or JavaScript are required.
 
-No build step is required. Open `index.html` through a local static server (recommended):
+## Run on Windows
+
+1. Install Python 3.10 or newer.
+2. Open Command Prompt in this repository folder.
+3. Install the dependency:
 
 ```bash
-python -m http.server 8000
+py -m pip install -r requirements.txt
 ```
 
-Then visit [http://localhost:8000](http://localhost:8000).
+4. Start the experience:
 
-PixiJS 8.6.6 is loaded as an ES module from jsDelivr. An internet connection is needed when loading the page.
+```bash
+py pixel_christmas.py
+```
 
-## Interaction
+## Controls
 
-- Click the tree or scene to create a burst of magic.
-- **Make a wish** creates a golden burst.
-- **Snow** toggles snowfall.
-- **Lights** toggles the tree lights.
-- Keyboard shortcuts: **SPACE** snow, **L** lights, **R** magic burst.
+- **Click** — create a magical particle burst.
+- **SPACE** — toggle snowfall.
+- **L** — toggle Christmas lights.
+- **R** — restart the scene.
+- **ESC** — quit.
 
-## Python edition
+The window is resizable and targets 60 FPS.
 
-A separate Pygame version is available in [`python/`](python/).
+## Project files
+
+- `pixel_christmas.py` — complete game and animation.
+- `requirements.txt` — Python dependency list.
+
