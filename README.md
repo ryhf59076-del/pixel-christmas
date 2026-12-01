@@ -1,20 +1,14 @@
-# PIXEL CHRISTMAS — Python Edition
+# PIXEL CHRISTMAS — ASCII Edition
 
-**The project is now Python-only.** The browser / JavaScript / PixiJS version has been removed.
-
-A procedural animated Christmas winter scene built with **Python + Pygame**. It draws the entire scene in code: a layered evergreen tree, ornaments, red garland, glowing star, presents, moonlit mountains, pine silhouettes, snowfall and click-triggered sparkles. No image assets or JavaScript are required.
+A festive animated Christmas scene made entirely from **Python ASCII art**. It runs directly in your terminal — no Pygame, graphics window, downloaded images, or third-party packages.
 
 ## Run on Windows
 
 1. Install Python 3.10 or newer.
-2. Open Command Prompt in this repository folder.
-3. Install the dependency:
-
-```bash
-py -m pip install -r requirements.txt
-```
-
-4. Start the experience:
+2. Download or clone this repository.
+3. Open the project folder in File Explorer.
+4. Click the address bar, type `cmd`, and press Enter.
+5. Run:
 
 ```bash
 py pixel_christmas.py
@@ -22,16 +16,15 @@ py pixel_christmas.py
 
 ## Controls
 
-- **Click** — create a magical particle burst.
-- **SPACE** — toggle snowfall.
-- **L** — toggle Christmas lights.
-- **R** — restart the scene.
-- **ESC** — quit.
+- **SPACE** — toggle falling snow.
+- **L** — toggle blinking Christmas lights.
+- **R** — restart the animation.
+- **Q** or **ESC** — quit.
+- **Ctrl+C** — also stops the program.
 
-The window is resizable and targets 60 FPS.
+For the best look, maximize the terminal window and use a dark terminal theme.
 
 ## Project files
 
-- `pixel_christmas.py` — complete game and animation.
-- `requirements.txt` — Python dependency list.
-
+- `pixel_christmas.py` — complete animated ASCII Christmas scene.
+- `requirements.txt` — no external dependencies; uses the Python standard library.
