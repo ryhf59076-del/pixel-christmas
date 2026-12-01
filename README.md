@@ -1,35 +1,27 @@
 # Pixel Christmas
 
-A cozy, animated pixel-art Christmas snow globe made with vanilla JavaScript and the HTML Canvas API. No build tools, frameworks, image downloads, or installation required.
+An interactive Christmas-night experience rendered with **PixiJS 8**. The scene is drawn procedurally in the browser: layered evergreen tree, frosted branches, glowing ornaments, moonlit mountains, snowfall, presents and magical click particles.
 
-## Run it
+## Run locally
 
-Open the repository and publish it with GitHub Pages, or download the repository and open index.html in a browser. For local development, the VS Code Live Server extension is also convenient.
+No build step is required. Open `index.html` through a local static server (recommended):
 
-## Controls
+```bash
+python -m http.server 8000
+```
 
-- Move the pointer over the scene for tiny glints.
-- Click anywhere in the scene for a golden wish-particle burst.
-- Space: toggle snowfall.
-- L: toggle the Christmas lights.
-- R: restart the animation.
+Then visit [http://localhost:8000](http://localhost:8000).
 
-## Publish with GitHub Pages
+PixiJS 8.6.6 is loaded as an ES module from jsDelivr. An internet connection is needed when loading the page.
 
-1. Open the repository Settings.
-2. Choose Pages in the left sidebar.
-3. Under Build and deployment, choose Deploy from a branch.
-4. Select main and the /(root) folder, then Save.
-5. Wait for GitHub Pages to publish. Your site URL will appear on that page.
+## Interaction
 
-## Files
+- Click the tree or scene to create a burst of magic.
+- **Make a wish** creates a golden burst.
+- **Snow** toggles snowfall.
+- **Lights** toggles the tree lights.
+- Keyboard shortcuts: **SPACE** snow, **L** lights, **R** magic burst.
 
-- index.html — page structure and controls
-- style.css — responsive layout and winter-night presentation
-- bouquet.js — procedural pixel-art scene, animation, and interactions
+## Python edition
 
-The scene is drawn in a low-resolution 480 × 360 canvas and scaled with pixelated rendering for a crisp retro look.
-
-## Python version
-
-The animated Pygame version is in [`python/`](python/). See [Python setup instructions](python/README.md).
+A separate Pygame version is available in [`python/`](python/).
