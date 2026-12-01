@@ -1,24 +1,41 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#071329">
-<meta name="description" content="A tiny, glowing pixel-art Christmas snow globe."><title>Pixel Christmas — A Little Winter Magic</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071329">
+  <meta name="description" content="A little pocket of Christmas magic. An interactive winter-night scene made with PixiJS.">
+  <title>Pixel Christmas — A Little Winter Magic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="page">
-<header class="intro"><p class="eyebrow"><span class="eyebrow-star">✦</span> A LITTLE WINTER MAGIC <span class="eyebrow-star">✦</span></p><h1>Pixel <span>Christmas</span></h1><p class="subtitle">A tiny snow globe, made of light.</p></header>
-<section class="scene-shell" aria-label="Animated pixel-art Christmas tree">
-<div class="scene-topline"><span>DECEMBER · 25</span><span class="live-dot">● DREAMING</span></div>
-<div class="canvas-wrap"><canvas id="winter" width="480" height="360" aria-label="A glowing Christmas tree in a snowy mountain night"></canvas><div class="canvas-vignette"></div></div>
-<div class="scene-bottomline"><span>✧ &nbsp; NORTH POLE POSTCARD &nbsp; ✧</span><span>NO. 0025</span></div>
-</section>
-<nav class="controls" aria-label="Scene controls">
-<button class="control-button active" id="snow-toggle" type="button" aria-pressed="true"><span>❄</span> Snowfall <kbd>SPACE</kbd></button>
-<button class="control-button active" id="lights-toggle" type="button" aria-pressed="true"><span>✧</span> Lights <kbd>L</kbd></button>
-<button class="control-button" id="restart" type="button"><span>↻</span> Restart <kbd>R</kbd></button>
-</nav>
-<p class="hint">Click the tree to send a little wish into the night · Move your mouse to leave tiny sparkles.</p>
-<footer>MADE FOR THE QUIET MAGIC OF CHRISTMAS <span>♥</span></footer>
-</main><script src="bouquet.js"></script></body></html>
+  <main class="experience">
+    <div class="scene-glow" aria-hidden="true"></div>
+    <div id="pixi-host" aria-label="Interactive animated Christmas scene"></div>
+    <header class="masthead">
+      <a class="brand" href="#" aria-label="Pixel Christmas home"><span class="brand-mark">✳</span> A LITTLE WINTER MAGIC</a>
+      <span class="edition">THE CHRISTMAS EDITION <i></i> 2026</span>
+    </header>
+    <section class="hero-copy">
+      <p class="eyebrow"><span></span> THE MOST WONDERFUL TIME OF THE YEAR</p>
+      <h1>Make a little<br><em>magic.</em></h1>
+      <p class="intro">Somewhere between the falling snow<br>and the glow of the lights, Christmas happens.</p>
+      <button class="wish-button" id="wish-button" type="button"><span>✦</span> Make a wish</button>
+    </section>
+    <div class="tree-caption"><span class="caption-line"></span><span>THE HEART OF WINTER</span><span class="caption-line"></span></div>
+    <footer class="bottom-bar">
+      <span class="hint"><kbd>CLICK</kbd> THE TREE TO SEND A LITTLE MAGIC</span>
+      <div class="toggles">
+        <button id="snow-toggle" class="toggle is-on" type="button" aria-pressed="true"><span class="toggle-icon">❄</span> SNOW <b></b></button>
+        <button id="lights-toggle" class="toggle is-on" type="button" aria-pressed="true"><span class="toggle-icon">✧</span> LIGHTS <b></b></button>
+      </div>
+      <span class="signature">MADE FOR THE <span>✦</span> SEASON</span>
+    </footer>
+    <div class="wish-message" id="wish-message" aria-live="polite">A little magic is on its way…</div>
+  </main>
+  <script type="module" src="bouquet.js"></script>
+</body>
+</html>
