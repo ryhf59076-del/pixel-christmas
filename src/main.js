@@ -1,20 +1,88 @@
+import { Clock } from "three";
 import { createThreeScene } from "./scene3d.js";
 import { createPixelLayer } from "./pixel-layer.js";
 
-const threeHost=document.querySelector("#three-root");
-const pixelHost=document.querySelector("#pixi-root");
-const pixel=await createPixelLayer(pixelHost);
-const scene=createThreeScene(threeHost,()=>pixel.burst(innerWidth*.68,innerHeight*.48));
-const clock=new (await import("three")).Clock();
-function animate(){requestAnimationFrame(animate);scene.render(clock.getElapsedTime())}animate();
+const threeHost = document.querySelector("#three-root");
+const pixelHost = document.querySelector("#pixi-root");
+const pixel = await createPixelLayer(pixelHost);
+const scene = createThreeScene(threeHost, () => {
+  pixel.burst(innerWidth * 0.68, innerHeight * 0.48);
+});
+const clock = new Clock();
 
-const snowBtn=document.querySelector("#snow-btn"),lightsBtn=document.querySelector("#lights-btn");
-snowBtn.addEventListener("click",()=>{const on=pixel.toggleSnow();snowBtn.setAttribute("aria-pressed",String(on));snowBtn.querySelector("b").textContent=on?"ON":"OFF"});
-lightsBtn.addEventListener("click",()=>{const on=pixel.toggleLights();lightsBtn.setAttribute("aria-pressed",String(on));lightsBtn.querySelector("b").textContent=on?"ON":"OFF"});
-document.querySelector("#magic-btn").addEventListener("click",()=>pixel.burst(innerWidth*.68,innerHeight*.48));
-const panel=document.querySelector("#ascii-panel"),ascii=document.querySelector("#ascii-art");
-const drawAscii=()=>{const rows=22,cols=34;let out="";for(let y=0;y<rows;y++){let line="";for(let x=0;x<cols;x++){const dx=Math.abs(x-(cols-1)/2),top=2,bottom=17;let c=" ";if(y===1&&dx<1)c="*";else if(y>=top&&y<=bottom&&dx<=(y-top)*.83)c=(Math.random()>.94?"o":(y%4===0?"/":"#"));if(y>bottom&&y<20&&dx<1)c="|";line+=c}out+=line+"\n"}return out};
-document.querySelector("#ascii-btn").addEventListener("click",()=>{ascii.textContent=drawAscii();panel.hidden=false});
-document.querySelector("#close-ascii").addEventListener("click",()=>panel.hidden=true);
-document.querySelector("#sound-btn").addEventListener("click",e=>{const b=e.currentTarget;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="false"?"true":"false");b.querySelector("b").textContent=b.getAttribute("aria-pressed")==="true"?"ON":"OFF"});
-window.addEventListener("keydown",e=>{if(e.code==="Space"){e.preventDefault();snowBtn.click()}if(e.key.toLowerCase()==="l")lightsBtn.click();if(e.key.toLowerCase()==="r"){pixel.burst(innerWidth*.68,innerHeight*.48)}if(e.key==="Escape")panel.hidden=true});
+function animate() {
+  requestAnimationFrame(animate);
+  scene.render(clock.getElapsedTime());
+}
+animate();
+
+const snowButton = document.querySelector("#snow-btn");
+const lightsButton = document.querySelector("#lights-btn");
+
+snowButton.addEventListener("click", () => {
+  const on = pixel.toggleSnow();
+  snowButton.setAttribute("aria-pressed", String(on));
+  snowButton.querySelector("b").textContent = on ? "ON" : "OFF";
+});
+
+lightsButton.addEventListener("click", () => {
+  const on = pixel.toggleLights();
+  lightsButton.setAttribute("aria-pressed", String(on));
+  lightsButton.querySelector("b").textContent = on ? "ON" : "OFF";
+});
+
+document.querySelector("#magic-btn").addEventListener("click", () => {
+  pixel.burst(innerWidth * 0.68, innerHeight * 0.48);
+});
+
+const panel = document.querySelector("#ascii-panel");
+const ascii = document.querySelector("#ascii-art");
+
+function makeAsciiTree() {
+  const width = 35;
+  const height = 23;
+  const center = Math.floor(width / 2);
+  const rows = [];
+  for (let y = 0; y < height; y++) {
+    let line = "";
+    for (let x = 0; x < width; x++) {
+      const distance = Math.abs(x - center);
+      let char = " ";
+      if (y === 1 && distance <= 1) char = "*";
+      else if (y >= 3 && y <= 17 && distance <= (y - 2) * 0.72) {
+        char = Math.random() > 0.93 ? "o" : (y % 3 === 0 ? "+" : "#");
+      } else if (y >= 18 && y <= 20 && distance <= 1) char = "|";
+      line += char;
+    }
+    rows.push(line);
+  }
+  rows.push("       [___] [___] [___]");
+  return rows.join("\n");
+}
+
+document.querySelector("#ascii-btn").addEventListener("click", () => {
+  ascii.textContent = makeAsciiTree();
+  panel.hidden = false;
+});
+document.querySelector("#close-ascii").addEventListener("click", () => {
+  panel.hidden = true;
+});
+
+document.querySelector("#sound-btn").addEventListener("click", (event) => {
+  const button = event.currentTarget;
+  const on = button.getAttribute("aria-pressed") !== "true";
+  button.setAttribute("aria-pressed", String(on));
+  button.querySelector("b").textContent = on ? "ON" : "OFF";
+});
+
+window.addEventListener("keydown", (event) => {
+  if (event.code === "Space") {
+    event.preventDefault();
+    snowButton.click();
+  }
+  if (event.key.toLowerCase() === "l") lightsButton.click();
+  if (event.key.toLowerCase() === "r") {
+    pixel.burst(innerWidth * 0.68, innerHeight * 0.48);
+  }
+  if (event.key === "Escape") panel.hidden = true;
+});
