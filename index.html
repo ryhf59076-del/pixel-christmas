@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <title>Pixel Christmas — A Living Snow Globe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "pixi.js": "https://cdn.jsdelivr.net/npm/pixi.js@8.6.6/dist/pixi.min.mjs"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="experience">
+    <div id="three-root" aria-hidden="true"></div>
+    <div id="pixi-root" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Pixel Christmas home"><span class="brand-mark">✳</span> PIXEL<span>CHRISTMAS</span></a>
+      <div class="live-label"><i></i> A LITTLE WINTER MAGIC</div>
+    </header>
+    <section class="hero">
+      <p class="eyebrow">AN INTERACTIVE HOLIDAY EXPERIENCE</p>
+      <h1>LET IT<br><span>GLOW.</span></h1>
+      <p class="intro">A tiny universe of light, snow and Christmas wonder.</p>
+      <div class="actions">
+        <button id="magic-btn" class="primary">MAKE A WISH <span>✦</span></button>
+        <button id="ascii-btn" class="secondary">ASCII MODE <span>↗</span></button>
+      </div>
+    </section>
+    <div class="scene-caption"><span>01 / 01</span><span>THE EVERGREEN · EST. WINTER</span></div>
+    <aside class="controls">
+      <button id="snow-btn" aria-pressed="true"><span>✳</span> SNOW <b>ON</b></button>
+      <button id="lights-btn" aria-pressed="true"><span>✧</span> LIGHTS <b>ON</b></button>
+      <button id="sound-btn" aria-pressed="false"><span>♫</span> SOUND <b>OFF</b></button>
+    </aside>
+    <div id="ascii-panel" class="ascii-panel" hidden>
+      <div class="ascii-head"><span>TERMINAL / TREE.EXE</span><button id="close-ascii" aria-label="Close ASCII mode">×</button></div>
+      <pre id="ascii-art"></pre>
+      <p>SPACE · SNOW &nbsp; L · LIGHTS &nbsp; R · RESET</p>
+    </div>
+    <footer><span>MADE OF PIXELS & WONDER</span><span>HOVER TO EXPLORE · CLICK THE TREE</span></footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
